@@ -1,0 +1,168 @@
+import React, { useState } from "react";
+import "./App.css";
+
+function App() {
+  // Initial book list
+  const [books, setBooks] = useState([
+    { id: 1, title: "The Great Gatsby", author: "F. Scott Fitzgerald" },
+    { id: 2, title: "To Kill a Mockingbird", author: "Harper Lee" },
+    { id: 3, title: "1984", author: "George Orwell" },
+  ]);
+
+  const [search, setSearch] = useState("");
+  const [newTitle, setNewTitle] = useState("");
+  const [newAuthor, setNewAuthor] = useState("");
+
+  // Filter books based on search
+  const filteredBooks = books.filter(
+    (book) =>
+      book.title.toLowerCase().includes(search.toLowerCase()) ||
+      book.author.toLowerCase().includes(search.toLowerCase())
+  );
+
+  // Add new book
+  const addBook = (e) => {
+    e.preventDefault();
+    if (newTitle.trim() && newAuthor.trim()) {
+      const newBook = {
+        id: Date.now(),
+        title: newTitle,
+        author: newAuthor,
+      };
+      setBooks([...books, newBook]);
+      setNewTitle("");
+      setNewAuthor("");
+    }
+  };
+
+  // Remove book
+  const removeBook = (id) => {
+    setBooks(books.filter((book) => book.id !== id));
+  };
+
+  return (
+    <div className="app">
+      <h2>📚 Library Management</h2>
+
+      {/* Search Box */}
+      <input
+        type="text"
+        placeholder="Search by title or author..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className="search-box"
+      />
+
+      {/* Add Book Form */}
+      <form onSubmit={addBook} className="add-form">
+        <input
+          type="text"
+          placeholder="Book Title"
+          value={newTitle}
+          onChange={(e) => setNewTitle(e.target.value)}
+        />
+        <input
+          type="text"
+          placeholder="Author"
+          value={newAuthor}
+          onChange={(e) => setNewAuthor(e.target.value)}
+        />
+        <button type="submit">Add Book</button>
+      </form>
+
+      {/* Books List */}
+      <ul className="book-list">
+        {filteredBooks.length > 0 ? (
+          filteredBooks.map((book) => (
+            <li key={book.id} className="book-item">
+              <span>
+                <strong>{book.title}</strong> by {book.author}
+              </span>
+              <button onClick={() => removeBook(book.id)}>Remove</button>
+            </li>
+          ))
+        ) : (
+          <p>No books found.</p>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+export default App;
+.app {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 2px solid #333;
+  border-radius: 12px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+.search-box {
+  width: 90%;
+  padding: 8px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.add-form input {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-form button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #333;
+  color: white;
+  cursor: pointer;
+}
+
+.add-form button:hover {
+  background: #555;
+}
+
+.book-list {
+  list-style: none;
+  padding: 0;
+}
+
+.book-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding: 8px 0;
+}
+
+.book-item button {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.book-item button:hover {
+  background: darkred;
+}
+
